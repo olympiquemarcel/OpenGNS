@@ -51,6 +51,40 @@ plt.show()
 ![GNS over training (GPT/FineWeb)](assets/nlp.png)
 ---
 
+
+## Reproducing the Figures
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/olympiquemarcel/OpenGNS.git
+cd OpenGNS
+
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r plots/requirements.txt
+```
+
+### 2. Download the data
+
+Download the parquet files by hand from
+[huggingface.co/datasets/olympique-marcel/OpenGNS](https://huggingface.co/datasets/olympique-marcel/OpenGNS)
+(Files and versions → download):
+
+| File | Workload | Size |
+|---|---|---|
+| `cv.parquet` | ResNet18 / CIFAR-10 | ~330 MB |
+| `nlp.parquet` | GPT / FineWeb | ~965 MB |
+| `diffusion.parquet` | DiT / ImageNet | ~8 MB |
+
+Put them next to the notebook you want to run.
+
+### 3. Run the notebooks
+
+```bash
+jupyter lab
+```
+
 ### Files and Columns
 
 **`cv.parquet`** — 11.2M rows, ResNet18 on CIFAR-10
