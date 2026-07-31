@@ -1,5 +1,24 @@
-pandas>=1.5.0
-numpy>=1.23.0
-matplotlib>=3.5.0
-jupyter>=1.0.0
-ipython>=8.0.0
+# OpenGNS
+
+# --- Data handling -----------------------------------------------------------
+numpy>=1.23
+pandas>=2.0
+pyarrow>=12.0          # Parquet engine used by pandas.read_parquet(); required
+
+# --- Plotting ----------------------------------------------------------------
+matplotlib>=3.7
+
+# --- Notebook environment (plots/**/*.ipynb) ---------------------------------
+jupyterlab>=4.0
+notebook>=7.0
+ipykernel>=6.25
+ipython>=8.10
+nbconvert>=7.0       
+
+# --- GNS measurement utilities (gns_utils.py) --------------------------------
+# gns_utils.py needs PyTorch with torch.distributed (DDP communication hooks).
+# The CPU build below is enough to import and unit-test the code; for actual
+# multi-GPU training install the CUDA build matching your driver, see
+# https://pytorch.org/get-started/locally/
+torch>=2.0
+
